@@ -1,0 +1,85 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Header */
+header {
+    width: 100%;
+    padding: 10px 40px;
+    background-color: #4a154b;
+    border-bottom: 1px solid #eee;
+}
+
+/* Navbar container */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+/* Left section (logo + text) */
+.navbar img {
+    margin-right: 10px;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Middle nav links */
+.navbar div:nth-child(2) {
+    display: flex;
+    gap: 25px;
+}
+
+.navbar span {
+    cursor: pointer;
+    font-size: 15px;
+    color:white;
+    transition: 0.3s;
+}
+
+.navbar span:hover {
+    color:black; /* Slack purple */
+}
+
+/* Right buttons */
+.navbar div:nth-child(3) {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    border-radius: 5px;
+    border: 1px solid #611f69;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+    padding-right: 0px;
+}
+
+/* Sign in button */
+button:first-child {
+    background: transparent;
+    color: #611f69;
+}
+
+button:first-child:hover {
+    background: #f4e8f7;
+}
+
+/* Get Started button */
+button:last-child {
+    margin-right: auto;
+    background: #611f69;
+    color: white;
+}
+
+button:last-child:hover {
+    background: #4a154b;
+}

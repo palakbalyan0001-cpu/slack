@@ -1,0 +1,29 @@
+.footer {
+    background-color: aliceblue;
+    padding: 80px 80px;
+}
+
+.footer-container {
+    display: flex;
+    gap: 40px;
+}
+
+.column {
+    min-width: 180px;
+}
+
+.column h1 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.column a {
+    display: block;
+    text-decoration: none;
+    color: #695e5e;
+    margin: 10px 0;
+    font-size: 14px;
+}
+.column a:hover {
+    color: black;
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="footer.css">
+</head>
+
+<body>
+    <%- include('../partials/nav')%>
+    <section class="body1">
+        <h1>Slack is your team’s <br>collective <img src="brain.png" alt="logo" height="50px" width="55px">
+            brain.</h1>
+        <p>Move faster and work smarter, with people, apps and AI at your side.</p><br>
+        <a href="/signup"><button class="login" type="button">Get Started</button></a><br><br>
+        <img src="company.png" alt="logo" height="70px" width="80%"><br>
+        <video width="800px" controls>
+            <source src="video.mp4" type="video/mp4">
+        </video><br><br>
+        <div class="buttons">
+            <button>Plan launches <i class="fa-thin fa-calendar-lines-pen"></i></button>
+            <button>Run Projects</button>
+            <button>Chat with clients<i class="fa-thin fa-comment"></i></button><br>
+            <button>Ask an agent</button>
+            <button>Automate tasks</button>
+        </div>
+    </section><br><br>
+    <section class="body2">
+        <h1>Reimagine what’s possible with AI and agents.</h1><br><br>
+        <p>AI in Slack doesn’t make you think, it helps you do. It summarises and searches based on actual
+            conversations, making every app and agent more helpful and contextually aware than ever.</p><br>
+        <div class="videos">
+            <div id="list">
+                <p onclick="showvideo(1)"><strong>Organise your day with Slackbot</strong></p><br>
+                <p onclick="showvideo(2)"><strong>Summarise a connversation you missed</strong></p><br>
+                <p onclick="showvideo(3)"><strong>Get fast answers with Claude</strong></p><br>
+                <p onclick="showvideo(4)"><strong>Turn on AI note-taking in huddles</strong></p><br>
+            </div>
+            <div id="videoblock">
+                <video controls src="video1.mp4" id="video1"></video>
+                <video controls src="video2.mp4" id="video2"></video>
+                <video controls src="video3.mp4" id="video3"></video>
+                <video controls src="video4.mp4" id="video4"></video>
+            </div>
+        </div>
+    </section>
+    <%- include('../partials/footer')%>
+</body>
+<script>
+    window.onload = () => showvideo(1);
+
+    function showvideo(num){
+        const videos = document.querySelectorAll("video");
+        videos.forEach(video => {
+            video.style.display = "none";
+        });
+
+        const selected = document.getElementById("video" + num);
+        selected.style.display = "block";
+    }
+</script>
+</html>
