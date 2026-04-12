@@ -18,9 +18,7 @@
         <p>Move faster and work smarter, with people, apps and AI at your side.</p><br>
         <a href="/signup"><button class="login" type="button">Get Started</button></a><br><br>
         <img src="company.png" alt="logo" height="70px" width="80%"><br>
-        <video width="800px" controls>
-            <source src="video.mp4" type="video/mp4">
-        </video><br><br>
+        <video src="video.mp4" controls></video><br><br>
         <div class="buttons">
             <button>Plan launches <i class="fa-thin fa-calendar-lines-pen"></i></button>
             <button>Run Projects</button>
@@ -54,7 +52,7 @@
     window.onload = () => showvideo(1);
 
     function showvideo(num){
-        const videos = document.querySelectorAll("video");
+        const videos = document.querySelectorAll("#videoblock video");
         videos.forEach(video => {
             video.style.display = "none";
         });

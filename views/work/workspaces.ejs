@@ -1,18 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="/workspaces.css">
 </head>
-<body>
-    <!-- <img src="logo.png" alt="logo" height="30px" width="35px"> -->
-    <h2>Slack</h2>
-        <h1>Welcome back! Stay hydrated!</h1>
-        <p>a workspace below to get back to working with your team.</p>
-        <form action="/Users/workspaces/name",method="GET">
-        <button type="submit">Create Another Workspace</button>
-        </form>
-</body>
 
+<body>
+    <div class="container1">
+        <h1>Welcome back!</h1>
+        <p>a workspace below to get back to working with your team.</p>
+    </div>
+    <div class="container2">
+
+        <div class="header">
+            <img src="/logo.png" height="30" width="35">
+            <h2>Workspaces</h2>
+        </div>
+
+        <div class="divider"></div>
+
+        <p class="subheading">Ready to launch</p>
+
+        <div class="workspace-list">
+                <%if(work){%>
+
+                    <% work.forEach(ws=> { %>
+                        <a href="/Users/work/dashboard/<%=ws._id%>" class="link">
+                            <div class="workspace-item">
+
+                                <div class="left">
+                                    <div class="icon">
+                                        <%= ws.name.charAt(0).toUpperCase() %>
+                                    </div>
+
+                                    <div class="details">
+                                        <h3>
+                                            <%= ws.name %>
+                                        </h3>
+                                        <p>
+                                            <%= (ws.members || []).length %> members
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="arrow">→</div>
+
+                            </div>
+                        </a>
+                        <% }) %>
+                            <%}%>
+        </div>
+        <div class="footer">
+            <form action="/Users/workspacesdetail" method="POST">
+                <button type="submit">Create Another Workspace</button>
+            </form>
+        </div>
+        </div><br>
+        <div class="container2">
+            <p class="subheading">Invited workspaces</p>
+        <div class="divider"></div>
+            <%if(invited){%>
+                <div class="workspace-list">
+                    <%invited.forEach(e=>{%>
+                        <a href="/Users/<%=e.invitelink%>/<%=e._id%>" class="link">
+                            <div class="workspace-item">
+
+                                <div class="left">
+                                    <div class="icon">
+                                        <%= e.name.charAt(0).toUpperCase() %>
+                                    </div>
+
+                                    <div class="details">
+                                        <h3>
+                                            <%= e.name %>
+                                        </h3>
+                                        <p>
+                                            <%= (e.members || []).length %> members%>
+                                        </p>
+                                        <p>Invited By:<%=e.ownerId.name%></p>
+                                    </div>
+                                </div>
+
+                                <div class="arrow">→</div>
+
+                            </div>
+                        </a>
+                        <%})%>
+                </div>
+                <%}%>
+                </div>
+</body>
+<script>
+
+</script>
 </html>

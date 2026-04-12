@@ -1,0 +1,47 @@
+.icons{
+    background-color:#4a154b;
+    width:5%;
+    height: 510px;
+    padding: 2px 2px;
+    padding-top: 15px;
+    color: white;
+    text-align: center;
+    li:hover{
+        cursor: pointer;
+    }
+}
+.slidebar{
+    border: 2px solid #2d0a2e;
+    background-color:#521553;
+    width:15%;
+    height: 510px;
+    padding: 5px 7px;
+    padding-top: 15px;
+    color: white;
+    text-align: left;
+    li:hover{
+        cursor: pointer;
+        color:#521553;
+        background-color: aliceblue;
+    }
+    li:visited{
+        cursor: pointer;
+        color:#521553;
+        background-color: aliceblue;
+    }
+    list-style-type: none;
+}
+.container{
+    display: flex;
+}
+
+.channel-header{
+    display: inline;
+    cursor: pointer;
+  gap: 8px;
+  font-weight: bold;
+  padding: 8px;
+}
+.hidden{
+    display: none;
+}

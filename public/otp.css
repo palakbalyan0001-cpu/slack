@@ -1,0 +1,85 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Center the page */
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: purple
+}
+
+/* Container */
+div {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    width: 320px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Heading */
+h1 {
+    margin-bottom: 10px;
+    font-size: 24px;
+}
+
+/* Paragraph */
+p {
+    font-size: 14px;
+    color: gray;
+    margin-bottom: 20px;
+}
+
+/* OTP inputs */
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+form input {
+    width: 80%;
+    height: 45px;
+    margin: 5px;
+    text-align: center;
+    font-size: 18px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+}
+
+/* Arrange inputs in row */
+form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Button */
+button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+    background:purple
+}
+
+/* Mobile responsive */
+@media (max-width: 400px) {
+    div {
+        width: 90%;
+    }
+}

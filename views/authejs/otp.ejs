@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="otp.css">
+</head>
+<body>
+    <div>
+        <h1>Verify OTP</h1>
+        <p>Enter 6-digit OTP sent to your email</p>
+        <form action="/verify-otp" method="post">
+            <input type="hidden" name="name" value="<%=user.name%>">
+            <input type="hidden" name="password" value="<%=user.password%>">
+        <input type="text" name="otp" id="otp">
+        <input type="hidden" name="email" value="<%=email%>">
+        <button type="submit">Verify</button> </form>       
+        <form action="/resend" method="post">
+            <input type="hidden" name="name" value="<%=user.name%>">
+            <input type="hidden" name="password" value="<%=user.password%>">
+            <input type="hidden" name="email" value="<%=email%>">
+            <button type="submit">Resend</button> </form>
+        <%if(message){%>
+            <p><%=message%></p>
+            <script>
+                window.alert(message);
+            </script>
+        <%}%>
+        
+    </div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Workspace</title>
+  <link rel="stylesheet" href="/name.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>Who else is on the <%=name%> team?</h1>
+    <p>
+      Add coworkers by email
+    </p>
+    <form action="/Users/join/<%=id%>" method="post">
+    <div class="input-box">
+      <input type="text" id="inputemails" placeholder="Enter the full email" name="membersemail">
+      <input type="hidden" name="emails" id="hiddenemails">
+    </div>
+    <button type="submit">Next</button>
+  </form>
+  </div>
+</body>
+<script>
+let emails = []; 
+
+const input = document.getElementById("inputemails");
+const hidden = document.getElementById("hiddenemails");
+const form = document.querySelector("form");
+
+
+input.addEventListener("keydown", function(e) {
+  if (e.key === "Enter" || e.key === ",") {
+    e.preventDefault();
+
+    const value = this.value.trim();
+
+    if (value) {
+      emails.push(value);
+    }
+
+    this.value = "";
+
+    hidden.value = JSON.stringify(emails);
+
+    console.log("Emails:", emails);
+  }
+});
+
+
+form.addEventListener("submit", function() {
+  const value = input.value.trim();
+
+  if (value) {
+    emails.push(value);
+  }
+
+  hidden.value = JSON.stringify(emails);
+
+  console.log("Final Emails:", emails);
+});
+</script>
+</html>

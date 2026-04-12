@@ -1,0 +1,15 @@
+const yup=require('yup');
+const signupSchema= yup.object({
+    name:yup.string()
+    .required("Name is required")
+    .min(3,"Name must contain atleast 3 character"),
+    password:yup.string()
+    .required("Password is required")
+    .min(6,"Password must be atleast 6 strong character"),
+    conpass:yup.string()
+    .required("Confirm Password is required")
+    .min(6,"Confirm Password must be atleast 6 strong character")
+    .oneOf([yup.ref("password")],"password must match"),
+    email:yup.string().email("Invalid email format").required("Email is required"),
+});
+module.exports=signupSchema;

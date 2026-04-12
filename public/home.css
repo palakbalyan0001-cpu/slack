@@ -4,7 +4,9 @@
   box-sizing: border-box;
   font-family: Arial, sans-serif;
 }
-
+body {
+    overflow-x: hidden;
+}
 /* Header */
 header {
   background: #4a154b;
@@ -27,6 +29,10 @@ h1{
     color: white;
     padding: 10px 10px;
     border-radius:5%;
+  }
+  video{
+    height:400px;
+    width:500px;
   }
   .buttons{
     button{

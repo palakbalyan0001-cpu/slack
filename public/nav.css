@@ -12,6 +12,7 @@ header {
     padding: 10px 40px;
     background-color: #4a154b;
     border-bottom: 1px solid #eee;
+    align-items: center;
 }
 
 /* Navbar container */
