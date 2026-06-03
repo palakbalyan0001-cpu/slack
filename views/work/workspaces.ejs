@@ -28,12 +28,13 @@
                 <%if(work){%>
 
                     <% work.forEach(ws=> { %>
-                        <a href="/Users/work/dashboard/<%=ws._id%>" class="link">
+                        <%const id=ws._id%>
+                        <div class="link">
                             <div class="workspace-item">
 
                                 <div class="left">
                                     <div class="icon">
-                                        <%= ws.name.charAt(0).toUpperCase() %>
+                                        <%= ws.name.charAt(0).toUpperCase()%>
                                     </div>
 
                                     <div class="details">
@@ -45,11 +46,12 @@
                                         </p>
                                     </div>
                                 </div>
-
-                                <div class="arrow">→</div>
-
+                                <a href="/Users/work/dashboard/<%=ws._id%>">
+                                <button type="button" class="arrow">join</button>
+                                </a>
+                                <button type="button" onclick="deleteworkspace('<%= ws._id %>')" class="arrow">Delete</button>
                             </div>
-                        </a>
+                        </div>
                         <% }) %>
                             <%}%>
         </div>
@@ -59,10 +61,12 @@
             </form>
         </div>
         </div><br>
+
+        <%if(invited.length>0){%>
         <div class="container2">
             <p class="subheading">Invited workspaces</p>
         <div class="divider"></div>
-            <%if(invited){%>
+            
                 <div class="workspace-list">
                     <%invited.forEach(e=>{%>
                         <a href="/Users/<%=e.invitelink%>/<%=e._id%>" class="link">
@@ -78,7 +82,7 @@
                                             <%= e.name %>
                                         </h3>
                                         <p>
-                                            <%= (e.members || []).length %> members%>
+                                            <%= (e.members || []).length %> members
                                         </p>
                                         <p>Invited By:<%=e.ownerId.name%></p>
                                     </div>
@@ -94,6 +98,26 @@
                 </div>
 </body>
 <script>
+async function deleteworkspace(id){
 
+    try{
+
+        const res = await fetch(`/Users/workspacesdelete/${id}`,{
+            method:"DELETE"
+        });
+
+        if(!res.ok){
+            throw new Error();
+        }
+        const data=await res.json();
+        console.log(data);
+        window.location.href=data;
+    }
+    catch(error){
+
+        console.log(error);
+
+    }
+}
 </script>
 </html>

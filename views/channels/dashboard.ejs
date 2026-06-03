@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="/nav.css">
+    <link rel="stylesheet" href="/dashboard.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Icons -->
+        <div class="icons">
+            <ul>
+                <li><i class="fa-solid fa-house"></i><br><span>Home</span></li>
+                <li><i class="fa-regular fa-comments"></i><br><span>DMs</span></li>
+                <li><i class="fa-solid fa-ellipsis"></i><br><span>More</span></li>
+            </ul>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="slidebar">
+            <h2>
+                <%= getspaces.name %>
+            </h2>
+            <hr>
+
+            <ul style="list-style-type: none;">
+                <li><i class="fa-solid fa-headphones"></i> Huddles</li>
+            </ul>
+
+            <div class="channellist" onclick="toggleChannel()">
+                <div class="channel-header">
+                    <span id="icon">#</span>
+                    <span>Channels</span>
+                    <span id="plus" onclick="openmodel(event)">+</span>
+                </div>
+            </div>
+                <div id="channel-content">
+                    <div># general</div>
+                    <%if(channels){%>
+                        <%channels.forEach(c=>{%>
+                        <div class="cursor-pointer bg-purple-200" ># <%=c.name%></div>
+                        <%})%>
+                    <%}%>
+                </div>
+            
+        </div>
+
+        <!-- Chat Window -->
+        <div class="chatwindow">
+            <ul id="message"></ul>
+
+            <form>
+                <input id="input" autocomplete="off" />
+                <button type="submit" id="form">Send</button>
+            </form>
+        </div>
+
+    </div>
+    <!-- Modal -->
+    <div id="modal" class="overlay hidden">
+
+        <!-- STEP 1 -->
+        <div class="modal active step" id="step1">
+            <div class="modal-header">
+                <h2>Create a channel</h2>
+                <span class="close" onclick="closeModal()">✕</span>
+            </div>
+
+            <div class="modal-body">
+                <label>Name</label>
+
+                <div class="input-box">
+                    <span class="hash">#</span>
+                    <input id="channelName1" type="text" placeholder="channel name">
+                </div>
+
+                <p class="step">Step 1 of 2</p>
+            </div>
+
+            <div class="modal-footer">
+                <button id="nextBtn1" disabled onclick="nextstep(1)">Next</button>
+            </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="modal step" id="step2">
+            <div class="modal-header">
+                <h2>Visibility</h2>
+                <span class="close" onclick="closeModal()">✕</span>
+            </div>
+
+            <div class="modal-body">
+                <label>
+                    <input type="radio" name="visibility" value="public"> Public
+                </label>
+                <label>
+                    <input type="radio" name="visibility" value="private"> Private
+                </label>
+
+                <p class="step">Step 2 of 2</p>
+            </div>
+
+            <div class="modal-footer">
+                <button onclick="prevstep(2)">Back</button>
+                <button onclick="createChannel()">Create</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        function openmodel(e) {
+            e.stopPropagation();
+            document.getElementById('modal').classList.remove('hidden');
+        }
+
+        // NEXT
+        function nextstep(step) {
+            document.getElementById('step' + step).classList.remove('active');
+            document.getElementById('step' + (step + 1)).classList.add('active');
+        }
+
+        // BACK
+        function prevstep(step) {
+            document.getElementById('step' + step).classList.remove('active');
+            document.getElementById('step' + (step - 1)).classList.add('active');
+        }
+
+        // CLOSE
+        function closeModal() {
+            document.getElementById("modal").classList.add("hidden");
+
+            // reset steps
+            document.getElementById("step2").classList.remove("active");
+            document.getElementById("step1").classList.add("active");
+        }
+
+        // ENABLE BUTTON
+        const inputc = document.getElementById("channelName1");
+        const btn = document.getElementById("nextBtn1");
+
+        inputc.addEventListener("input", () => {
+            btn.disabled = inputc.value.trim() === "";
+        });
+
+        // FINAL CREATE
+        async function createChannel() {
+            const id="<%=getspaces._id%>";
+            document.getElementById("modal").classList.add("hidden");
+            const name = document.getElementById("channelName1").value;
+            const visibility = document.querySelector('input[name="visibility"]:checked')?.value;
+
+            console.log(name, visibility);
+            const res=await fetch('/createchannels', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ name, visibility,id})
+            });
+            if (!res.ok){
+                throw new Error;
+            }
+            const data=await res.json();
+            console.log(data);
+            window.location.href=data;
+        }
+    </script>
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script>
+        const socket = io();
+
+        const input = document.getElementById('input');
+        const message = document.getElementById('message');
+        const form = document.getElementById('form');
+
+        form.addEventListener('click', (e) => {
+            e.preventDefault();
+
+            if (input.value) {
+                socket.emit('chat message', input.value);
+                input.value = "";
+            }
+        });
+
+        socket.on('recieve message', (msg) => {
+            const li = document.createElement('li');
+            li.textContent = msg;
+            message.appendChild(li);
+        });
+
+        function toggleChannel() {
+            const list = document.getElementById("channel-content");
+            const icon = document.getElementById("icon");
+
+            list.classList.toggle("hidden");
+        }
+    </script>
+</body>
+</html>

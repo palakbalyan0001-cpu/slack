@@ -17,7 +17,7 @@
 
         <div class="login-container">
             <h2>Login</h2>
-            <form action="/login?joinlink=<%= joinlink %>&workspace=<%= workspace %>" method="post">                
+            <form action="/login?joinlink=<%=joinlink%>&workspace=<%=workspace%>" method="post">                
                 <div class="input-group">
                     <label>Email</label>
                     <input type="email" name="email" placeholder="Enter your email" required>
@@ -35,8 +35,8 @@
                     <p class="error"><%= message %></p>
                 <% } %>
                 <button type="submit">Login</button>
-            </form>
-
+            </form>   <p class="signup-text" style="color: black;"> <a href="/forget">Forget Password</a>
+            </p>
             <p class="signup-text" style="color: black;">
                 Need an account? <a href="/signup">Register</a>
             </p>

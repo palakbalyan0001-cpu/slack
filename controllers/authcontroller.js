@@ -41,15 +41,14 @@ const postlogin = async (req, res) => {
                 const token = jwt.sign(payload, process.env.SECRET_KEY, { expiresIn: "1d" });
                 res.cookie('token', token, {
                     httpOnly: true,
-                    maxAge: 45000
+                    maxAge:24 * 60 * 60 * 1000
                 });
                 const userid = getuser._id.toString();
                 const { joinlink, workspace } = req.query;
-                console.log(req.query);
                 if (joinlink && workspace) {
                     return res.redirect(`/Users/workspaces/${joinlink}/${workspace}`);
                 }
-                res.redirect(`/Users/workspaces/${userid}`);
+                return res.redirect(`/Users/workspaces/${userid}`);
             }
             else {
                 return res.render('authejs/login', { errors: null, message: "Invalid Password" })

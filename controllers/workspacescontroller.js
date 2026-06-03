@@ -2,12 +2,12 @@ const workspaces = require("../models/workspacesmodel");
 const User = require("../models/usersmodel");
 const inviteEmail = require("../utils/inviteEmail");
 const generatelink = require("../utils/invitelink");
+const channelmodel = require("../models/channelmodel");
 const getworkspaces = async (req, res) => {
     try {
         const {userid,joinlink,id} = req.params;
         //here id is workspacesid from query
         const invited = await workspaces.find({$or:[{_id:id},{$and:[{members:userid},{ownerId:{$ne:userid}}]}]}).populate('ownerId','name');
-        console.log(invited)
         const work = await workspaces.find({ ownerId: userid });
         return res.render('work/workspaces', { work, invited });
     } catch (err) {
@@ -37,7 +37,7 @@ const workspacesname = async (req, res) => {
     try {
         const workid = req.params.workspacesid;
         const update = await workspaces.findOneAndUpdate({ _id: workid }, { $set: { name: req.body.name } }, { new: true });
-        res.render('work/admindetail', { workid });
+        return res.render('work/admindetail', { workid });
     }
     catch (err) {
         console.error(err);
@@ -48,7 +48,7 @@ const workspacesname = async (req, res) => {
 const workspacesjoin = async (req, res) => {
     const workid = req.params.workid;
     const update = await workspaces.findByIdAndUpdate({ _id: workid }, { $set: { Adminname: req.body.name } }, { new: true });
-    res.render('work/join', { id: update._id, name: update.name });
+    return res.render('work/join', { id: update._id, name: update.name });
 }
 
 const invitemembers = async (req, res) => {
@@ -84,7 +84,8 @@ const dashboard = async (req, res) => {
     try{
     const workspacesid = req.params.id;
     const getspaces = await workspaces.findOne({ _id: workspacesid });
-    return res.render('work/dashboard', { getspaces });
+    const channels=await channelmodel.find({workspaceId:workspacesid});
+    return res.render('work/dashboard', { getspaces,channels});
     }
     catch(error){
         console.log(error);
@@ -95,11 +96,24 @@ const joinmembers=async(req,res)=>{
     try{
         const id=req.params.id;
         const getspaces=await workspaces.findByIdAndUpdate({_id:id},{$addToSet:{members:req.user.userId}});
-        return res.render('work/dashboard', { getspaces })
+        return res.render('channels/dashboard', { getspaces,channels:null})//need to create different dashboard for members join
     }
     catch(error){
         res.status(404).send(error);
     }
 }
 
-module.exports = { getworkspaces, workspacesdetail, workspacesname, workspacesjoin, invitemembers, dashboard,joinmembers }
+const deleteworkspaces=async(req,res)=>{
+    try{
+        const workspacesid=req.params.id;
+        console.log(workspacesid);
+        const get=await workspaces.findById(workspacesid);
+        await workspaces.findByIdAndDelete(workspacesid);
+        return res.status(200).json(`/Users/workspaces/${get.ownerId}`);
+    }
+    catch(error){
+        res.status(404).send(error);
+    }
+}
+
+module.exports = { getworkspaces, workspacesdetail, workspacesname, workspacesjoin, invitemembers, dashboard,joinmembers,deleteworkspaces }
